@@ -24,7 +24,7 @@ If the person gave you this repository link and asked you to set it up, follow t
    - Which agent harness they use. Examples: pi, or another agent.
    - Where that harness loads skills from, if it has a skills folder. If they do not know, ask them to check that harness's documentation.
    - Where to clone the repo. Suggest `~/poe2-assistant`.
-   - Whether to start the Wiki Mirror download now. It is slow (step 7).
+   - Whether to set up the Wiki Mirror now, and from the snapshot or a full download (step 7).
 2. **Check prerequisites.** Run `git --version` and `python3 --version`. You need git and Python 3. The repo uses only the Python 3 standard library. If either is missing, stop and tell the person.
 3. **Clone** the repo: `git clone https://github.com/laxattax99/poe2-assistant <clone-dir>`. If `<clone-dir>` already exists, **ask**. If it already is this repo, use it.
 4. **Set the repo root.** `<repo>` is the clone directory. It contains `skill/poe2/SKILL.md`, `scripts/` and `wiki/`. Use absolute paths for `<repo>` from here on.
@@ -37,9 +37,15 @@ If the person gave you this repository link and asked you to set it up, follow t
    5. If the harness cannot follow symbolic links, **ask** the person. Do not copy the folder.
 6. **No skills support.** If the harness has no skills folder, read `<repo>/skill/poe2/SKILL.md` and follow it in each session. Its route table names the reference files. Read them with absolute paths under `<repo>`. The repo root is three folders above `SKILL.md`.
 7. **Check the Wiki Mirror.** Run `python3 <repo>/scripts/mirror.py status`.
-   - If it says `never`, the Wiki Mirror is empty. **Ask** before the first download.
-   - To download: `python3 <repo>/scripts/mirror.py refresh --force`. The first run takes several minutes. It sends one request per second, and it waits as long as the server's `Retry-After` asks.
-   - If the run stops, run the same command again. It resumes.
+   - If it reports a last complete refresh, the mirror is set up. Go on to step 8.
+   - If it says `never`, the Wiki Mirror is empty. **Ask** the person before any download. Offer the snapshot first, then the full download.
+   - **Snapshot (preferred):** a copy of the Official Wiki, taken 2026-12-29, published as a release asset (about 6 MB).
+     1. Download: `curl -fL -o /tmp/official-wiki-snapshot.tar.gz https://github.com/laxattax99/poe2-assistant/releases/latest/download/official-wiki-snapshot.tar.gz`
+     2. **Ask** before extracting if `<repo>/raw/official-wiki/` already exists. Never extract over an existing mirror without asking. Otherwise extract into `raw/`: `tar -xzf /tmp/official-wiki-snapshot.tar.gz -C <repo>/raw/`. This creates `<repo>/raw/official-wiki/`.
+     3. Run `python3 <repo>/scripts/mirror.py status`. It must report 9202 pages.
+     4. Update to the current wiki: `python3 <repo>/scripts/mirror.py refresh --force`. It fetches only changed pages. It still checks every page's revision, so it takes a while, but much less than a full download.
+   - **Full download (fallback):** use this if the snapshot cannot be fetched or extracted. Run `python3 <repo>/scripts/mirror.py refresh --force`. The first run takes several minutes. It sends one request per second, and it waits as long as the server's `Retry-After` asks.
+   - If a run stops, run the same command again. It resumes.
    - Run one refresh at a time. If it fails twice in a row, stop and tell the person.
 8. **Run the offline tests.** Run `python3 -m unittest discover -s <repo>/tests -p 'test_*.py'`. The result must end with `OK`.
 9. **Prove the setup works.** Ask the agent: "What is the current Path of Exile 2 patch?" The answer must be 1.0.1, with the source `wiki/concepts/patch-history.md`. This question needs no Character and no Build Guide.
@@ -65,16 +71,8 @@ All tests run offline, for the Wiki Mirror tool, the Build Guide importer and th
 
     python3 -m unittest discover -s tests -p 'test_*.py'
 
-## Existing clones
-
-A clone made before `local/` existed has no personal folder. Run once from the repo root. It is safe to run again:
-
-    python3 scripts/local_store.py populate
-
-It fills `local/` from the repository history without overwriting any file.
-
 ## Content license
 
-Wiki Mirror pages are copies of the Path of Exile 2 Wiki (poe2wiki.net), licensed CC BY-NC-SA 3.0. The tracked Knowledge Wiki pages that quote or summarize them follow the same license.
+Wiki Mirror pages are copies of the Path of Exile 2 Wiki (poe2wiki.net), licensed CC BY-NC-SA 3.0. The release snapshot, taken 2026-12-29, carries the same license and a `NOTICE.txt` with the source and attribution. Its pages are the same copies, so the same license applies. The tracked Knowledge Wiki pages that quote or summarize them follow the same license.
 
 Build Guides, Characters and saved answers live in `local/` and are not published. Their authors' terms apply to any guide text you save.
