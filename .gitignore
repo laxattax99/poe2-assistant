@@ -1,0 +1,6 @@
+# Large and re-downloadable: rebuilt by the mirror script
+raw/official-wiki/
+.DS_Store
+__pycache__/
+
+/local/

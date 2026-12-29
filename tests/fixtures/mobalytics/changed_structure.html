@@ -1,0 +1,641 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Fixture guide - saved page</title></head><body>
+<script>window.__PRELOADED_STATE__={
+ "api": {
+  "lang": "en_us"
+ },
+ "accountStore": {
+  "error": "INTERNAL_ERROR",
+  "isLoading": false,
+  "isLoaded": true
+ },
+ "browserState": {
+  "origin": "https://example.invalid"
+ },
+ "poe2State": {
+  "apollo": {
+   "graphqlV2": {
+    "queries": [
+     {
+      "queryKey": [
+       "settings"
+      ],
+      "state": {
+       "data": [
+        {
+         "game": {
+          "settings": {
+           "banners": {
+            "takeovers": []
+           }
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "queryKey": [
+       "document"
+      ],
+      "state": {
+       "data": [
+        {
+         "game": {
+          "documents": {
+           "userGeneratedDocumentBySlug": {
+            "error": null,
+            "data": {
+             "id": "fixture-doc-id",
+             "slugifiedName": "fixture-guide",
+             "type": "builds",
+             "status": "PUBLISHED",
+             "version": 3,
+             "createdAt": "2026-01-01T00:00:00Z",
+             "updatedAt": "2026-01-02T00:00:00Z",
+             "firstPublishedAt": "2026-01-01T01:00:00Z",
+             "author": {
+              "id": "author-id",
+              "name": "fixture-author",
+              "isCreator": true,
+              "links": [
+               {
+                "url": "https://example.invalid/stream",
+                "network": {
+                 "id": "twitch",
+                 "name": "",
+                 "iconUrl": null
+                }
+               }
+              ],
+              "twitchLive": {
+               "live": false,
+               "login": "fixture-author"
+              },
+              "user": {
+               "username": "fixture-author",
+               "displayName": "fixture-author"
+              }
+             },
+             "featured": {
+              "slug": "fixture-guide-slug",
+              "status": "FEATURED"
+             },
+             "favorites": {
+              "isFavorite": true,
+              "favoritesCount": 4
+             },
+             "content": [
+              {
+               "__typename": "NgfDocumentCmWidgetRichTextSimplifiedV2",
+               "id": "w-overview",
+               "data": {
+                "title": "Build Overview",
+                "optionalSubTitleV2": null,
+                "simplifiedContent": {
+                 "value": {
+                  "root": {
+                   "type": "root",
+                   "children": [
+                    {
+                     "type": "heading",
+                     "tag": "h2",
+                     "children": [
+                      {
+                       "type": "text",
+                       "text": "Plan",
+                       "format": 0
+                      }
+                     ]
+                    },
+                    {
+                     "type": "paragraph",
+                     "children": [
+                      {
+                       "type": "text",
+                       "text": "Bold line",
+                       "format": 1
+                      },
+                      {
+                       "type": "text",
+                       "text": " then a link ",
+                       "format": 0
+                      },
+                      {
+                       "type": "autolink",
+                       "url": "https://example.invalid/guide",
+                       "children": [
+                        {
+                         "type": "text",
+                         "text": "https://example.invalid/guide",
+                         "format": 0
+                        }
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "type": "list",
+                     "listType": "bullet",
+                     "start": 1,
+                     "children": [
+                      {
+                       "type": "listitem",
+                       "value": 1,
+                       "children": [
+                        {
+                         "type": "text",
+                         "text": "Outer item with ",
+                         "format": 0
+                        },
+                        {
+                         "type": "static-data-widget",
+                         "id": "fixture-strike",
+                         "label": "Fixture Strike",
+                         "groupId": "activeSkillGems",
+                         "link": "/poe-2/database/gems/fixture-strike"
+                        },
+                        {
+                         "type": "list",
+                         "listType": "number",
+                         "start": 1,
+                         "children": [
+                          {
+                           "type": "listitem",
+                           "value": 1,
+                           "children": [
+                            {
+                             "type": "text",
+                             "text": "Inner numbered item",
+                             "format": 0
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "__typename": "NgfDocumentCmWidgetContentVariantsV1",
+               "id": "w-tabs",
+               "data": {
+                "title": "Build Variants",
+                "childrenVariants": [
+                 {
+                  "id": "v-act-1",
+                  "title": "Act 1",
+                  "description": {
+                   "value": {
+                    "root": {
+                     "type": "root",
+                     "children": [
+                      {
+                       "type": "paragraph",
+                       "children": [
+                        {
+                         "type": "text",
+                         "text": "Act 1 tab text. ",
+                         "format": 0
+                        },
+                        {
+                         "type": "text",
+                         "text": "Bold tab sentence, the word undefined stays.",
+                         "format": 1
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   },
+                   "placeholder": null,
+                   "charLimit": null
+                  },
+                  "childrenIds": [
+                   "w-eq-1",
+                   "w-gems-1",
+                   "w-tree-1"
+                  ]
+                 },
+                 {
+                  "id": "v-act-2",
+                  "title": "Act 2",
+                  "description": {
+                   "value": {
+                    "root": {
+                     "type": "root",
+                     "children": [
+                      {
+                       "type": "paragraph",
+                       "children": [
+                        {
+                         "type": "text",
+                         "text": "Act 2 tab text.",
+                         "format": 0
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   },
+                   "placeholder": null,
+                   "charLimit": null
+                  },
+                  "childrenIds": [
+                   "w-eq-2"
+                  ]
+                 }
+                ]
+               }
+              },
+              {
+               "__typename": "Poe2DocumentUgWidgetEquipmentV1",
+               "id": "w-eq-1",
+               "data": {
+                "title": "Equipment",
+                "descriptionPoeEquipment": {
+                 "value": {
+                  "root": {
+                   "type": "root",
+                   "children": [
+                    {
+                     "type": "paragraph",
+                     "children": [
+                      {
+                       "type": "text",
+                       "text": "Equipment note for act one.",
+                       "format": 0
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 },
+                 "placeholder": null,
+                 "charLimit": null
+                }
+               }
+              },
+              {
+               "__typename": "Poe2DocumentUgWidgetSkillGemsV1",
+               "id": "w-gems-1",
+               "data": {
+                "title": "Skill Gems",
+                "descriptionPoeSkillGems": ""
+               }
+              },
+              {
+               "__typename": "Poe2DocumentUgWidgetPassiveTreeV1",
+               "id": "w-tree-1",
+               "data": {
+                "title": "Passive Tree",
+                "descriptionPoe2PassiveTree": {
+                 "value": {
+                  "root": {
+                   "type": "root",
+                   "children": [
+                    {
+                     "type": "paragraph",
+                     "children": [
+                      {
+                       "type": "text",
+                       "text": "Passive note: weapon set 2 is empty in this fixture.",
+                       "format": 0
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 },
+                 "placeholder": null,
+                 "charLimit": null
+                }
+               }
+              },
+              {
+               "__typename": "Poe2DocumentUgWidgetEquipmentV1",
+               "id": "w-eq-2",
+               "data": {
+                "title": "Equipment",
+                "descriptionPoeEquipment": ""
+               }
+              },
+              {
+               "__typename": "NgfDocumentCmWidgetCommentsV1",
+               "id": "w-comments",
+               "data": {
+                "isStickyInEditingMode": false,
+                "focusMode": {
+                 "enabled": false
+                },
+                "isDisabled": false,
+                "payload": {
+                 "resourceId": "fixture",
+                 "comments": [
+                  {
+                   "username": "reader-one",
+                   "viewerVote": 1,
+                   "text": "A reader comment that must not be stored."
+                  }
+                 ],
+                 "page": {
+                  "hasMoreItems": false
+                 }
+                },
+                "commentsUiCapabilities": {
+                 "canPost": true
+                }
+               }
+              }
+             ],
+             "data": {
+              "name": "Fixture Guide",
+              "childrenIds": [
+               "root"
+              ],
+              "buildVariantsRenamed": {
+               "values": [
+                {
+                 "id": "v-act-1",
+                 "genericBuilder": {
+                  "slots": null
+                 },
+                 "customTrees": {
+                  "values": []
+                 },
+                 "squireEquipment": undefined,
+                 "atlasTree": undefined,
+                 "equipment": {
+                  "amulet": {
+                   "commonItem": {
+                    "slug": "fixture-amulet",
+                    "isUnique": false,
+                    "isImported": true,
+                    "name": "Fixture Amulet",
+                    "itemClassSlug": "amulet",
+                    "explicitDescriptions": [
+                     {
+                      "description": "+10 to maximum Life",
+                      "modifiers": null,
+                      "mustHave": true
+                     },
+                     {
+                      "description": "5% increased Speed",
+                      "modifiers": [
+                       "crafted"
+                      ],
+                      "mustHave": false
+                     }
+                    ],
+                    "prefixes": [
+                     {
+                      "mustHave": false,
+                      "slug": "FixtureLifePrefix1"
+                     }
+                    ],
+                    "suffixes": null,
+                    "requirements": null,
+                    "stats": [
+                     {
+                      "name": "Item Level",
+                      "value": "9"
+                     }
+                    ],
+                    "poe2TradeRequest": {
+                     "url": "https://example.invalid/trade/amulet"
+                    }
+                   },
+                   "anointment": null
+                  },
+                  "belt": {
+                   "commonItem": {
+                    "slug": "fixture-belt",
+                    "isUnique": true,
+                    "name": "Fixture Belt",
+                    "explicitDescriptions": [],
+                    "prefixes": null,
+                    "suffixes": null,
+                    "poe2TradeRequest": {
+                     "url": "https://example.invalid/trade/belt"
+                    }
+                   }
+                  },
+                  "flask1": null,
+                  "mainHand": {
+                   "set1": {
+                    "commonItem": {
+                     "slug": "fixture-sword-a",
+                     "isUnique": false,
+                     "name": "Fixture Sword A",
+                     "explicitDescriptions": [
+                      {
+                       "description": "+5 to Accuracy Rating",
+                       "modifiers": null,
+                       "mustHave": false
+                      }
+                     ],
+                     "prefixes": null,
+                     "suffixes": null,
+                     "poe2TradeRequest": {
+                      "url": "https://example.invalid/trade/sword-a"
+                     }
+                    },
+                    "blocksOffHand": false,
+                    "providedSkill": null,
+                    "runes": null
+                   },
+                   "set2": {
+                    "commonItem": {
+                     "slug": "fixture-sword-b",
+                     "isUnique": false,
+                     "name": "Fixture Sword B",
+                     "explicitDescriptions": null,
+                     "prefixes": null,
+                     "suffixes": null,
+                     "poe2TradeRequest": null
+                    },
+                    "blocksOffHand": true,
+                    "providedSkill": {
+                     "gemSlug": "punch",
+                     "name": "Punch"
+                    },
+                    "runes": [
+                     {
+                      "slug": "lesser-storm-rune",
+                      "iconUrl": "https://example.invalid/rune.png"
+                     }
+                    ]
+                   },
+                   "set3": null
+                  },
+                  "offHand": {
+                   "set1": {
+                    "commonItem": null,
+                    "blocksOffHand": false,
+                    "providedSkill": null,
+                    "runes": null
+                   }
+                  },
+                  "priorityList": [
+                   {
+                    "slug": "fixture-amulet",
+                    "name": "Fixture Amulet",
+                    "type": "amulet",
+                    "isExcluded": false,
+                    "notes": null
+                   }
+                  ],
+                  "chakras": null
+                 },
+                 "skillGems": {
+                  "gemRequirements": {
+                   "dex": 15,
+                   "str": 25,
+                   "int": 20
+                  },
+                  "gems": [
+                   {
+                    "activeSkill": {
+                     "gemSlug": "parry",
+                     "name": "Parry",
+                     "level": 5
+                    },
+                    "subSkills": [
+                     {
+                      "gemSlug": "shattering-parry",
+                      "gemType": "SUPPORT",
+                      "parentActiveSkillGemSlug": null
+                     },
+                     {
+                      "gemSlug": "mystery-support",
+                      "gemType": "SUPPORT",
+                      "parentActiveSkillGemSlug": null
+                     }
+                    ],
+                    "weaponSet": null,
+                    "grantedByWeaponSet": null
+                   },
+                   {
+                    "activeSkill": {
+                     "gemSlug": "fixture-strike",
+                     "name": "Fixture Strike",
+                     "level": null
+                    },
+                    "subSkills": null,
+                    "weaponSet": null,
+                    "grantedByWeaponSet": null
+                   }
+                  ],
+                  "priorityGems": [
+                   {
+                    "gemSlug": "shattering-parry",
+                    "name": "Shattering Parry",
+                    "parentActiveSkillGemSlug": "parry"
+                   }
+                  ]
+                 },
+                 "passiveTree": {
+                  "mainTree": {
+                   "selectedSlugs": [
+                    "node-1",
+                    "node-2",
+                    "node-3"
+                   ],
+                   "priorityList": [
+                    {
+                     "slug": "node-1",
+                     "name": "Guts and Glory",
+                     "type": "NOTABLE"
+                    }
+                   ]
+                  },
+                  "set1Tree": {
+                   "selectedSlugs": [
+                    "node-4"
+                   ]
+                  },
+                  "set2Tree": null,
+                  "set3Tree": null,
+                  "ascendancyTree": null,
+                  "attributeNodes": [
+                   {
+                    "attribute": "str",
+                    "nodeSlug": "node-2"
+                   }
+                  ],
+                  "choiceNodes": null,
+                  "jewels": null,
+                  "coins": null
+                 }
+                },
+                {
+                 "id": "v-act-2",
+                 "genericBuilder": {
+                  "slots": null
+                 },
+                 "equipment": {
+                  "amulet": {
+                   "commonItem": {
+                    "slug": "fixture-amulet-2",
+                    "isUnique": false,
+                    "isImported": false,
+                    "name": "Fixture Amulet Two",
+                    "explicitDescriptions": [
+                     {
+                      "description": "+1 to Level",
+                      "modifiers": null,
+                      "mustHave": false
+                     }
+                    ],
+                    "prefixes": null,
+                    "suffixes": null,
+                    "poe2TradeRequest": null
+                   }
+                  },
+                  "priorityList": [],
+                  "chakras": null
+                 },
+                 "skillGems": {
+                  "gemRequirements": {},
+                  "gems": [],
+                  "priorityGems": null
+                 },
+                 "passiveTree": {
+                  "mainTree": {
+                   "selectedSlugs": [],
+                   "priorityList": []
+                  },
+                  "set1Tree": null,
+                  "set2Tree": null,
+                  "set3Tree": null,
+                  "ascendancyTree": null,
+                  "attributeNodes": null,
+                  "choiceNodes": null,
+                  "jewels": null,
+                  "coins": null
+                 }
+                }
+               ]
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "mutations": []
+   }
+  }
+ }
+};</script>
+</body></html>
