@@ -118,6 +118,34 @@ class LinkTests(unittest.TestCase):
         self.assertEqual(out.getvalue(), "")
         self.assertIn("unknown stat", err.getvalue())
 
+    def test_max_level_adds_req_filters_lvl_max(self):
+        query, link, _ = trade_link.plan("Standard", "accessory.amulet", [], max_level=38)
+        self.assertEqual(query["filters"]["req_filters"], {"filters": {"lvl": {"max": 38}}})
+        self.assertEqual(json.loads(decode_link(link)[1])["filters"]["req_filters"]["filters"]["lvl"], {"max": 38})
+
+    def test_no_max_level_means_no_level_filter(self):
+        query, link, _ = trade_link.plan("Standard", "accessory.amulet", [])
+        self.assertNotIn("req_filters", query["filters"])
+        self.assertNotIn("req_filters", decode_link(link)[1])
+
+    def test_max_level_keeps_price_filter_too(self):
+        query, _, _ = trade_link.plan("Standard", "jewel", [], max_price=20, currency="exalted", max_level=59)
+        self.assertEqual(query["filters"]["req_filters"]["filters"]["lvl"]["max"], 59)
+        self.assertEqual(query["filters"]["trade_filters"]["filters"]["price"]["max"], 20)
+
+    def test_max_level_must_be_a_whole_number_in_range(self):
+        for bad in (0, -5, 101, 38.5, "38", True):
+            with self.subTest(bad=bad), self.assertRaises(trade_link.LinkError):
+                trade_link.plan("Standard", "accessory.amulet", [], max_level=bad)
+
+    def test_cli_max_level_flag(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            code = trade_link.main(["--league", "Standard", "--category", "accessory.amulet", "--max-level", "38"])
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(decode_link(out.getvalue().strip())[1])["filters"]["req_filters"],
+                         {"filters": {"lvl": {"max": 38}}})
+
     def test_stat_data_has_only_explicit_ids_and_license_notice(self):
         data = trade_link.load_data()
         self.assertTrue(data["stats"])

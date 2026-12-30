@@ -24,7 +24,7 @@ Use the tab's item rows. The tab gives the item's stats. These are the guide's *
 - **Suggested minimum.** The assistant's suggestion. Label it: `Assistant suggestion, not from the guide.` The one rule: **75% of the target, rounded down to a whole number.** Example: Juggernaut Plate, Act 4 tab: Max Life +140 becomes 105. Fire Resistance +31% becomes 23%. Cold Resistance +31% becomes 23%. Armour +92% becomes 69%.
 - **No number.** If the tab gives no number for a stat, write `Minimum: not in saved guide. Player sets.`
 - **Only stats on the item.** Never add a stat the tab does not name.
-- **Trade link.** The item's trade link is in the tab's Trade column. Include it, labelled `untested`. Do not open it.
+- **Trade link.** The item's trade link is in the tab's Trade column. Include it, labelled `untested`. Do not open it. It has no level limit. Say so: `This guide link has no level limit.`
 
 ## Gear priority (what to buy first)
 

@@ -4,6 +4,7 @@
 Usage (same arguments as scripts/trade_link.py):
   python3 scripts/trade_search.py --league "<name>" --category <id> \
       [--stat "<modifier text>=<min>"]... [--max-price <n> --currency <exalted|chaos|divine>]
+      [--max-level <n>]
 
 Behaviour:
   - Off unless local/settings.json has "auto_search": true. Checked before any network call.
@@ -185,7 +186,8 @@ def run(
     args = trade_link.build_parser().parse_args(argv)
     try:
         query, link, warnings = trade_link.plan(
-            args.league, args.category, args.stat, args.max_price, args.currency
+            args.league, args.category, args.stat, args.max_price, args.currency,
+            max_level=args.max_level,
         )
     except trade_link.LinkError as err:
         return 2, None, f"error: {err}"

@@ -4,6 +4,9 @@
 Usage:
   python3 scripts/trade_link.py --league "<name>" --category <id> \
       [--stat "<modifier text>=<min>"]... [--max-price <n> --currency <exalted|chaos|divine>]
+      [--max-level <n>]
+
+--max-level <n> keeps items whose level requirement is at most n (the Character's level).
 
 Prints one URL on stdout. An unknown stat prints an error on stderr and exits 2.
 
@@ -28,6 +31,7 @@ from urllib.parse import quote
 SITE_SEARCH = "https://pathofexile2.com/trade/search/poe2/"
 DATA_PATH = Path(__file__).resolve().parent / "data" / "trade_stats.json"
 CURRENCIES = ("exalted", "chaos", "divine")
+MAX_LEVEL = 100
 
 
 class LinkError(Exception):
@@ -83,9 +87,14 @@ def build_query(
     stats: list[tuple[str, float | int]],
     max_price: float | int | None = None,
     currency: str | None = None,
+    max_level: int | None = None,
 ) -> dict:
     """The trade query. Key order matches the links the player has opened."""
     filters: dict = {"type_filters": {"filters": {"category": {"option": category}}}}
+    if max_level is not None:
+        # Shape from Kvan7/Exiled-Exchange-2 (renderer/src/web/price-check/trade/pathofexile-trade.ts):
+        # req_filters.filters.lvl.max is the highest level requirement an item can have.
+        filters["req_filters"] = {"filters": {"lvl": {"max": max_level}}}
     if max_price is not None:
         filters["trade_filters"] = {
             "filters": {"price": {"option": currency, "max": max_price}}
@@ -119,6 +128,7 @@ def plan(
     max_price: float | int | None = None,
     currency: str | None = None,
     data: dict | None = None,
+    max_level: int | None = None,
 ) -> tuple[dict, str, list[str]]:
     """Return (query, link, warnings). Raises LinkError on bad input."""
     if not league.strip():
@@ -133,6 +143,9 @@ def plan(
         raise LinkError("--max-price must be above 0")
     if isinstance(max_price, float) and max_price.is_integer():
         max_price = int(max_price)
+    if max_level is not None and (isinstance(max_level, bool) or not isinstance(max_level, int)
+                                  or not 1 <= max_level <= MAX_LEVEL):
+        raise LinkError(f"--max-level must be a whole number from 1 to {MAX_LEVEL}")
 
     data = data if data is not None else load_data()
     index = build_index(data)
@@ -145,7 +158,7 @@ def plan(
     if category not in data.get("categories", []):
         warnings.append(f"note: category {category!r} is not in the known list; check the trade site accepts it")
 
-    query = build_query(category, stats, max_price, currency)
+    query = build_query(category, stats, max_price, currency, max_level)
     return query, build_link(league, query), warnings
 
 
@@ -157,6 +170,8 @@ def build_parser() -> argparse.ArgumentParser:
                         help="modifier text and minimum; repeatable")
     parser.add_argument("--max-price", type=float, default=None)
     parser.add_argument("--currency", choices=CURRENCIES, default=None)
+    parser.add_argument("--max-level", type=int, default=None, metavar="N",
+                        help="highest item level requirement to keep (the Character's level)")
     return parser
 
 
@@ -164,7 +179,8 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         _, link, warnings = plan(
-            args.league, args.category, args.stat, args.max_price, args.currency
+            args.league, args.category, args.stat, args.max_price, args.currency,
+            max_level=args.max_level,
         )
     except LinkError as err:
         print(f"error: {err}", file=sys.stderr)

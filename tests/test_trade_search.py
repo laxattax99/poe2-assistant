@@ -169,6 +169,11 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(len(transport.calls), 1)
         self.assertEqual(self.sleeps, [])
 
+    def test_max_level_is_sent_in_the_search_query(self):
+        code, _, _, transport = self.run_with(ok_search(), ok_fetch(), argv=ARGV + ["--max-level", "38"])
+        self.assertEqual(code, 0)
+        self.assertEqual(transport.calls[0][1]["query"]["filters"]["req_filters"], {"filters": {"lvl": {"max": 38}}})
+
     def test_unknown_stat_exits_2_without_network(self):
         code, _, message, transport = self.run_with(argv=["--league", "Standard", "--category", "jewel", "--stat", "nope=1"])
         self.assertEqual(code, 2)

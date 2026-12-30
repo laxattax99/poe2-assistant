@@ -10,7 +10,8 @@ Use this procedure for a rare item. Two jobs use it: pricing gear to sell, and b
 
 ## Tools
 
-- `python3 scripts/trade_link.py --league "<League>" --category <id> [--stat "<text>=<min>"]... [--max-price <n> --currency <exalted|chaos|divine>]` prints one trade link.
+- `python3 scripts/trade_link.py --league "<League>" --category <id> [--stat "<text>=<min>"]... [--max-price <n> --currency <exalted|chaos|divine>] [--max-level <n>]` prints one trade link.
+- `--max-level <n>` keeps items whose level requirement is at most `n`. Use it for buying only (see below).
 - `python3 scripts/trade_search.py` takes the same arguments. It runs one search and prints JSON. It is off unless `local/settings.json` has `"auto_search": true`. Exit 3 means off. Exit 1 means a stop (rate limit, 403, 429, or a bot check). Exit 2 means a bad argument.
 - Category ids and stat texts: `scripts/data/trade_stats.json`.
 
@@ -38,6 +39,7 @@ Use this procedure for a rare item. Two jobs use it: pricing gear to sell, and b
 
 1. Get the budget and the currency. If the player names no split, use the two or three most important upgrades from the Build Guide's order. Divide the budget between them.
 2. For each upgrade, use the steps above with `--max-price <share>` and `--currency <currency>`. The link cap is that item's share.
+2a. Add `--max-level <Character level>` so the player can wear the item. If the Character's level is unknown, ask once. Selling searches never use `--max-level`.
 3. Each link has its cap. When you recommend a purchase, include its price, even if the player did not ask for prices. Keep the age on each price.
 
 ## Output
