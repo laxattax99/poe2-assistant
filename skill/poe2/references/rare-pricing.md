@@ -22,6 +22,7 @@ Use this procedure for a rare item. Two jobs use it: pricing gear to sell, and b
 3. Choose the 2 to 4 stats that drive the value. Use the Build Guide's priorities when the Character has one.
 4. Set each minimum to about 85% of the rolled value, rounded down. Label it: `Minimum: assistant suggestion.`
 5. Build the link with `trade_link.py`. Give the link to the player. Use only the stat texts from `trade_stats.json`. If a stat is unknown, use the nearest exact text or drop the stat. Tell the player each change.
+5a. Save the link: run `dashboard.py save-search` with a short name, the filter summary and the link (`dashboard.md`, Saved Searches).
 6. If `auto_search` is on, run `trade_search.py` with the same arguments. Exit 3 means off. Use the link only. Exit 1 means stop. Say: `Automatic search stopped: <reason>. Open the link.` Do not retry.
 7. Ask the player for the cheapest listings. Accept typed prices or a screenshot. Read the listings as the player gives them.
 8. Ignore outliers: drop any price over three times the median of the others. Say which prices you dropped.
@@ -40,6 +41,7 @@ Use this procedure for a rare item. Two jobs use it: pricing gear to sell, and b
 1. Get the budget and the currency. If the player names no split, use the two or three most important upgrades from the Build Guide's order. Divide the budget between them.
 2. For each upgrade, use the steps above with `--max-price <share>` and `--currency <currency>`. The link cap is that item's share.
 2a. Add `--max-level <Character level>` so the player can wear the item. If the Character's level is unknown, ask once. Selling searches never use `--max-level`.
+2b. Save each link you build (step 5a of the sell steps, `dashboard.md`).
 3. Each link has its cap. When you recommend a purchase, include its price, even if the player did not ask for prices. Keep the age on each price.
 
 ## Output

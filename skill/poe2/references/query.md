@@ -46,6 +46,14 @@ Before any gear, gem, passive or market advice:
 4. **Shared notes apply to their stage only.** A note that names a stage (for example `Act 1-2: ...`) applies only to that stage. Do not give it for any other level.
 5. **Name the tab in the answer.** Example: `Stage: Lvl 75 tab (level 77). Next tab: Lvl 80.`
 
+## 1a-2. Leveling and gems
+
+For a leveling, gem or build-progress question:
+
+1. Read the Character's `## Gems` table and its level. The table lists the gems the player has slotted.
+2. Read the Stage Gem List for the Build Guide (`local/wiki/builds/<slug>.gems.json`). If it is missing, build it (`dashboard.md`, Stage Gem List).
+3. Recommend from the gems the player has. Name the gems and supports still missing for the stage. Do not add playstyle tips to the answer.
+
 ## 1b. Prices
 
 - A price question, or a purchase recommendation, follows `price.md`.

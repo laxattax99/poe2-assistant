@@ -29,6 +29,9 @@ Inside `local/`, the same three layers apply: `local/raw/` (immutable), `local/w
 | Build Guide raw captures and clips | `local/raw/build-guides/` | Immutable. |
 | Build pages, guide source pages, guide site entity | `local/wiki/builds/`, `local/wiki/sources/`, `local/wiki/entities/` | Guide-derived. |
 | Characters and the active pointer | `local/characters/` | Player data. |
+| Stage Gem List, one per Build Guide | `local/wiki/builds/<guide>.gems.json` | Structured. Read and written by `scripts/dashboard.py`. |
+| Saved Searches | `local/trade/searches.json` | Structured. Read and written by `scripts/dashboard.py`. |
+| Price Watchlist | `local/prices/watchlist.json` | Structured. Read and written by `scripts/dashboard.py`. |
 | Saved answers | `local/wiki/answers/` | Filed back from queries. |
 | Player-reported facts | `local/wiki/concepts/` or `local/wiki/entities/` | Label `reported by the player`. |
 | Clips waiting to be saved | `local/raw/inbox/` | Player drops files here. |
@@ -38,6 +41,7 @@ Rules:
 - The tracked `wiki/index.md` and `wiki/log.md` never mention a Build Guide, a Character, or a saved answer.
 - A tracked page never links to a `local/` page. A `local/` page may link to a tracked page.
 - A general, sourced fact that a query finds goes to `wiki/`. A fact that comes from the player's guide, Character or conversation goes to `local/wiki/`.
+- The JSON stores in the table are not pages. They have no frontmatter and no index line. Change them with the commands in `skill/poe2/references/dashboard.md`, not by hand.
 
 ## Local folder
 

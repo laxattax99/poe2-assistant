@@ -14,6 +14,7 @@ For a budget, or a found item's sell value, follow `price.md` (budget buying, se
 6. Read `wiki/concepts/trading.md` for the trade methods. Add its patch warning if it is still pre-1.0.
 7. Cite the tab file and the wiki page you used.
 8. If the player gave a budget, follow `price.md` (budget buying). Add each recommended item's price with its age.
+9. If you build a trade search with `rare-pricing.md`, save it (`dashboard.md`, Saved Searches). Guide links from the tab are not built by you. Do not save them.
 
 ## Fill the row
 

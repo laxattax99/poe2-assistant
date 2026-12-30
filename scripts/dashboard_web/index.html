@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PoE2 dashboard</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header>
+    <h1>PoE2 dashboard</h1>
+    <p id="character-line" class="muted"></p>
+  </header>
+
+  <p id="notice" class="notice" hidden></p>
+
+  <main id="workspace" hidden>
+    <nav class="tabs" aria-label="Dashboard tabs">
+      <button type="button" data-tab="leveling" aria-pressed="true">Leveling</button>
+      <button type="button" data-tab="trade" aria-pressed="false">Trade searches</button>
+      <button type="button" data-tab="prices" aria-pressed="false">Prices &amp; budget</button>
+    </nav>
+    <p id="status" role="status" class="status"></p>
+
+    <section id="tab-leveling" data-panel="leveling">
+      <div class="row">
+        <label>Level <input id="level" type="number" min="1" max="100"></label>
+        <span id="stage-line"></span>
+      </div>
+      <p id="next-line" class="muted"></p>
+      <p id="leveling-message" class="notice" hidden></p>
+
+      <h2>Skill gems for this stage</h2>
+      <table>
+        <thead><tr><th>Have it</th><th>Gem</th><th>Kind</th><th>Level</th></tr></thead>
+        <tbody id="stage-rows"></tbody>
+      </table>
+
+      <h2>Next stage</h2>
+      <table>
+        <thead><tr><th>Gem</th><th>Kind</th><th>Have it</th></tr></thead>
+        <tbody id="lookahead-rows"></tbody>
+      </table>
+
+      <h2>Other gems</h2>
+      <p class="muted">Slotted gems that the Build Guide does not mention. Untick to remove.</p>
+      <table>
+        <thead><tr><th>Have it</th><th>Gem</th><th>Kind</th><th>Under</th><th>Level</th></tr></thead>
+        <tbody id="other-rows"></tbody>
+      </table>
+    </section>
+
+    <section id="tab-trade" data-panel="trade" hidden>
+      <p class="muted">Trade searches the assistant built. Ask the assistant for a new search.</p>
+      <table>
+        <thead><tr><th>Name</th><th>Date</th><th>Filters</th><th>Trade site</th><th>Delete</th></tr></thead>
+        <tbody id="search-rows"></tbody>
+      </table>
+    </section>
+
+    <section id="tab-prices" data-panel="prices" hidden>
+      <h2>Currency on hand</h2>
+      <div class="row">
+        <label>Divine <input id="cur-divine" type="number" min="0" step="any"></label>
+        <label>Exalted <input id="cur-exalted" type="number" min="0" step="any"></label>
+        <label>Chaos <input id="cur-chaos" type="number" min="0" step="any"></label>
+      </div>
+      <p id="rates-line" class="muted"></p>
+      <p id="league-line" class="muted"></p>
+      <p><button type="button" id="refresh-prices">Refresh prices</button></p>
+      <p id="prices-note" class="notice" hidden></p>
+
+      <h2>Price watchlist</h2>
+      <table>
+        <thead><tr><th>Item</th><th>Divine</th><th>Exalted</th><th>Chaos</th><th>Age</th><th>Affordable</th><th>Remove</th></tr></thead>
+        <tbody id="watch-rows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
