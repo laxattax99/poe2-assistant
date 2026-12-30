@@ -46,6 +46,12 @@ Before any gear, gem, passive or market advice:
 4. **Shared notes apply to their stage only.** A note that names a stage (for example `Act 1-2: ...`) applies only to that stage. Do not give it for any other level.
 5. **Name the tab in the answer.** Example: `Stage: Lvl 75 tab (level 77). Next tab: Lvl 80.`
 
+## 1b. Prices
+
+- A price question, or a purchase recommendation, follows `price.md`.
+- Add a price to a purchase recommendation even when the player did not ask. Use the age rule in `price.md`.
+- Never add a price to a gameplay or mechanics answer.
+
 ## 2. Missing tab or missing guide
 
 - The Build Guide is saved as one import with all its tabs. Only name a tab as missing if the wiki build page marks it missing.
