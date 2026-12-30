@@ -35,6 +35,9 @@ If the person gave you this repository link and asked you to set it up, follow t
    3. Link the folder. Do not copy it. `SKILL.md` finds the repo by resolving the link. A copy breaks that lookup.
    4. If `<skills-folder>/poe2` already exists, **ask**. Do not overwrite it.
    5. If the harness cannot follow symbolic links, **ask** the person. Do not copy the folder.
+   6. **Windows.** Create a directory junction, which needs no admin rights and does not copy: `mklink /J "<skills-folder>\poe2" "<repo>\skill\poe2"` in Command Prompt. Do not use `ln -s` in Git Bash: without symlink rights it can silently copy the folder. `SKILL.md` resolves the junction with `os.path.realpath`, which Python documents as resolving junctions on Windows (3.8+), so the repo lookup still works.
+   7. **Verify the link.** In Command Prompt, `dir /AL "<skills-folder>"` must list `poe2` marked `<JUNCTION>` or `<SYMLINKD>`. A copy appears as a plain folder. On macOS and Linux, `ls -ld <skills-folder>/poe2` must start with `l`.
+   8. On Windows the Python command may be `python`, not `python3`. Use whichever runs `--version` as Python 3.
 6. **No skills support.** If the harness has no skills folder, read `<repo>/skill/poe2/SKILL.md` and follow it in each session. Its route table names the reference files. Read them with absolute paths under `<repo>`. The repo root is three folders above `SKILL.md`.
 7. **Check the Wiki Mirror.** Run `python3 <repo>/scripts/mirror.py status`.
    - If it reports a last complete refresh, the mirror is set up. Go on to step 8.
@@ -52,6 +55,16 @@ If the person gave you this repository link and asked you to set it up, follow t
 10. **Expected state.** A fresh clone has no active Character. `local/characters/ACTIVE.md` says `active: none`. This is normal. To save a Build Guide, see `skill/poe2/references/save-build.md`. Save only after the person says yes.
 
 Nothing in these steps pushes to a remote or publishes anything.
+
+## Update
+
+To get the latest skill and scripts, an agent runs these steps. Do not ask before a pull unless local edits block it.
+
+1. Run `git -C <repo> pull`.
+2. The skill folder is linked (Install step 5), so the harness picks up the new `SKILL.md` and references without a copy. Start a new session so the harness reloads the skill.
+3. Run `python3 -m unittest discover -s <repo>/tests -p 'test_*.py'` again. The result must end with `OK`.
+
+A pull does not touch `local/`, which is gitignored and has no remote. Characters and Build Guides stay as they are.
 
 ## Save a build guide (browser save)
 
