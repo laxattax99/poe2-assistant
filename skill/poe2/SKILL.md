@@ -1,7 +1,7 @@
 ---
 name: poe2
 description: >-
-  Answer any Path of Exile 2 (PoE2) question. Use for PoE2 builds, leveling, skill and support gems, uncut gems, acts, gear, the market and trade, game mechanics, patches, the player's Character and Build Guide, and clipped Mobalytics or poe2wiki guides. Also use for any mention of poe2 or Path of Exile 2. Optional parameters run one part alone. The parameters are save-build, refresh, character, market, lint and price.
+  Answer any Path of Exile 2 (PoE2) question. Use for PoE2 builds, leveling, skill and support gems, uncut gems, acts, gear, the market and trade, game mechanics, patches, the player's Character and Build Guide, and clipped Mobalytics or poe2wiki guides. Also use for any mention of poe2 or Path of Exile 2. Optional parameters run one part alone. The parameters are save-build, refresh, character, market, lint, price and dashboard. Use dashboard when the player asks to open the dashboard.
 ---
 
 # PoE2 assistant (router)
@@ -27,6 +27,7 @@ Call the result REPO. Use absolute paths under REPO for every file and command. 
 | `market` | `REPO/skill/poe2/references/market.md` and `market-checklist.md` |
 | `lint` | `REPO/skill/poe2/references/lint.md` |
 | `price`, or any price question (cost, budget, sell value, 7-day trend) | `REPO/skill/poe2/references/price.md` |
+| `dashboard`, or asking to open the dashboard | `REPO/skill/poe2/references/dashboard.md` |
 
 Every answer also follows `REPO/skill/poe2/references/ste100.md`. The wiki rules are in `REPO/SCHEMA.md`.
 
@@ -42,3 +43,4 @@ Every answer also follows `REPO/skill/poe2/references/ste100.md`. The wiki rules
 7. Never create or change a skill link, and never change the home directory, unless the person approves that install step (see README.md).
 8. Gear, gem, passive and market advice: select the stage tab first (`query.md`, section 1a). A shared note that names a stage applies only to that stage.
 9. Label an inference `Inference:` with the reason. Refuse only when no source supports an answer (`query.md`, section 2a).
+11. Dashboard: in the first answer of a conversation, add one line: `A dashboard is available. Ask me to open it.` Never mention it again in that conversation. Details: `dashboard.md`.

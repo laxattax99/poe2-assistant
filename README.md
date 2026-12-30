@@ -12,7 +12,7 @@ The wiki follows the LLM Wiki pattern. Its rules are in `SCHEMA.md`. Terms are i
 - `templates/local/`: the starting files for `local/`.
 - `SCHEMA.md`: page types, where each kind of page goes, and the ingest, query and lint workflows.
 - `skill/poe2/`: `SKILL.md` is the router. `references/` holds one procedure per file.
-- `scripts/`: `mirror.py` (Wiki Mirror), `import_mobalytics.py` (Build Guide import), `local_store.py` (set up and fill `local/`).
+- `scripts/`: `mirror.py` (Wiki Mirror), `import_mobalytics.py` (Build Guide import), `local_store.py` (set up and fill `local/`), `prices.py` (poe.ninja prices), `dashboard.py` (optional web page).
 
 ## Install (instructions for an agent)
 
@@ -97,9 +97,19 @@ To turn it on, create `local/settings.json` with this content:
 
 To turn it off, set the value to `false` or delete the file. A missing file or key means off.
 
+## Dashboard (optional)
+
+A web page for the active Character: Leveling, Trade searches, and Prices & budget. The assistant works without it. The page opens only when you ask.
+
+- Ask the assistant to open the dashboard. It starts the page and gives you the link.
+- Or start it yourself: `python3 scripts/dashboard.py serve`. Press Ctrl+C to stop it.
+- The page listens on 127.0.0.1 only. It reads and writes the same files in `local/` as the assistant. Nothing is published.
+- WSL: the assistant can run in WSL while the browser runs on Windows. WSL2 forwards `localhost` to Windows, so open the link in your Windows browser. If no browser opens, use the link the command prints.
+- The page needs no install. It uses only the Python standard library.
+
 ## Tests
 
-All tests run offline, for the Wiki Mirror tool, the Build Guide importer and the local folder setup. Run from the repo root:
+All tests run offline, for the Wiki Mirror tool, the Build Guide importer, the local folder setup, prices and the dashboard. Run from the repo root:
 
     python3 -m unittest discover -s tests -p 'test_*.py'
 

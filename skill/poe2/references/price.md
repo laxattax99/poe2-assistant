@@ -90,7 +90,10 @@ Use these words for prices:
 
 Use this order. Follow `market.md` for the gear order and `market-checklist.md` for filters.
 
-1. Get the budget and its currency. Ask once if missing.
+1. Get the budget and its currency.
+   - If the player gives a budget, use it.
+   - If the player gives none, use the currency on hand from the Character file: `currency_divine`, `currency_exalted`, `currency_chaos` (see `dashboard.md`). Total it in divine with the rates from the Currency overview: divine + exalted / exalted rate + chaos / chaos rate. Say the total in one line.
+   - If all three are `unknown` and the player gives no budget, ask once.
    Get the Character's level from its `level` line. If it is unknown, ask once: `What level is the Character?`
 2. Get the stage tab (`query.md`, section 1a) and its gear priority list.
 3. Skip each upgrade the Character already has. A gear slot with a real item is already covered.
@@ -99,7 +102,7 @@ Use this order. Follow `market.md` for the gear order and `market-checklist.md` 
    - If the player names no count, use the two or three most important upgrades.
 5. Split the budget across the chosen upgrades. Split evenly unless the player asks otherwise. Show each share in the currency and in divine.
 6. Price each unique or material with `prices.py price`. Keep only the items that fit their share.
-7. For each rare, use the rare pricing procedure in `REPO/skill/poe2/references/rare-pricing.md`. Give a search link with `--max-price` set to that item's share and `--max-level` set to the Character's level. Its link is `untested`.
+7. For each rare, use the rare pricing procedure in `REPO/skill/poe2/references/rare-pricing.md`. Give a search link with `--max-price` set to that item's share and `--max-level` set to the Character's level. Its link is `untested`. Save the link (`dashboard.md`, Saved Searches).
    A Build Guide link has no level limit. Say so: `This guide link has no level limit.`
 8. Do not run `REPO/scripts/trade_search.py` unless the player turns on `auto_search`. See `REPO/README.md`.
 9. Include the price of each recommended item, with its age.
@@ -116,6 +119,12 @@ Inference: say `Inference:` before a recommendation that depends on an unverifie
    - Patient price: a price near the middle of the listings.
    Label both as `asking price`. Never say what the item will sell for.
 3. Say the price is data from listings, not a sale.
+
+## Price Watchlist
+
+- After a price answer, add each priced item with `dashboard.py watch-add --source question` (`dashboard.md`).
+- When the player asks about gear or budget for the current stage, add the stage tab's priced items with `--source stage`.
+- Add only names. Never add a price value to the watchlist.
 
 ## Sources
 
