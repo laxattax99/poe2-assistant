@@ -21,7 +21,7 @@ Items and currency change hands in five ways, per the Official Wiki. Source: [Tr
 
 ## Market help
 
-Market questions use the fixed checklist in the skill, not this page. See `skill/poe2/references/market-checklist.md`. The assistant never gives live prices.
+Market questions use the fixed checklist in the skill, not this page. See `skill/poe2/references/market-checklist.md`. Prices come from poe.ninja at answer time, with their age, not from this page. See `skill/poe2/references/price.md`. Prices are not kept in the wiki.
 
 ## Gaps
 

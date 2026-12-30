@@ -78,6 +78,25 @@ The skill confirms the guide title and slug first. It then runs `scripts/import_
 
 If the importer refuses the page, or for other sites, clip instead: clip each tab to markdown with Obsidian Web Clipper, or copy the tab text, and ask the skill to save each clip with `save-build`. One clip covers one tab. The skill strips reader comments from a clip before it saves it.
 
+## Prices (poe.ninja)
+
+`scripts/prices.py` reads current prices from poe.ninja for currency, essences, fragments, uncut gems, runes, and uniques. It uses the undocumented poe.ninja API, which can change. It fetches a price only when a question needs one, and it reuses each category for one hour. Every price shows its age. Thin data is marked `Low confidence`. Data older than one day gets a warning. A missing price is never estimated.
+
+- Set the league in the Character file. Without it, the assistant asks once.
+- Try it: `python3 scripts/prices.py rates --league "<name>"`.
+- The cache is in `local/cache/prices/`. It is not committed and not part of the wiki.
+- No price history is kept. Prices never go into the wiki.
+
+### auto_search (off by default)
+
+`auto_search` lets the assistant run a trade search for rare items on its own. It is off by default. The site's terms of use ban automated software. If you turn it on, you do so at your own risk: the site can restrict your access.
+
+To turn it on, create `local/settings.json` with this content:
+
+    {"auto_search": true}
+
+To turn it off, set the value to `false` or delete the file. A missing file or key means off.
+
 ## Tests
 
 All tests run offline, for the Wiki Mirror tool, the Build Guide importer and the local folder setup. Run from the repo root:

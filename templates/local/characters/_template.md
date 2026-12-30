@@ -6,7 +6,7 @@ Copy this file to `characters/<name-slug>.md` when the player names a new Charac
 ---
 name: <name>
 status: active            # active | inactive (exactly one Character is active; see ACTIVE.md)
-league: unknown
+league: unknown          # league name for prices, e.g. Conquerors of Wraeclast; ask once if unknown
 class: unknown
 ascendancy: unknown
 level: unknown

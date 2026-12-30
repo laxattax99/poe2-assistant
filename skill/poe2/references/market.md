@@ -1,6 +1,8 @@
 # Market help (`market`)
 
-Market help is a checklist only. It names what to search for, which filters to set, suggested minimum values, and what to relax first. It never gives live prices. It never runs a trade search. It never opens a trade site page.
+Market help is a checklist. It names what to search for, which filters to set, suggested minimum values, and what to relax first. It gives prices only from `price.md`, with their age. It never runs a trade search unless `auto_search` is on (see `README.md`). It never opens a trade site page.
+
+For a budget, or a found item's sell value, follow `price.md` (budget buying, selling a found item).
 
 ## Steps
 
@@ -11,6 +13,7 @@ Market help is a checklist only. It names what to search for, which filters to s
 5. Say what to relax first, using the row's `Relax first` cell. Tell the player each step you relax.
 6. Read `wiki/concepts/trading.md` for the trade methods. Add its patch warning if it is still pre-1.0.
 7. Cite the tab file and the wiki page you used.
+8. If the player gave a budget, follow `price.md` (budget buying). Add each recommended item's price with its age.
 
 ## Fill the row
 

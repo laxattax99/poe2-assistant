@@ -20,6 +20,12 @@ Create a new file only when the player names a Character. Copy the template and 
 - Set `confidence: low` for player-reported values. Add a note: `Reported by the player, YYYY-MM-DD.`
 - Commit the file in `REPO/local/` with `character: <name-slug> update`. Stage only the files you changed.
 
+## League
+
+- The `league` line holds the league name, for example `Conquerors of Wraeclast`. Prices need it.
+- If it is `unknown` and a price is needed, ask once in one line: `Which league do you play?`
+- Save the answer as the player's report. Set `confidence: low`. Add: `Reported by the player, YYYY-MM-DD.`
+
 ## Ask first only for these
 
 - Switching to a different Character.

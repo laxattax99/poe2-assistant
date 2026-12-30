@@ -23,4 +23,4 @@ Notes:
 - Check exact filter names on the trade site. The saved source does not list them.
 - The guide's values are targets, not minimums. Say so.
 - Trade links are untested. Label them so.
-- Never give a price. Never say a price is good or bad.
+- Give a price only from `price.md`, with its age. Never say a price is good or bad.
